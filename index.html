@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I Learned to Start Writing</title>
+<meta name="description" content="BTW 250 Performance Review — Yuxin Xiang">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&family=Caveat:wght@500;700&family=Inter:wght@400;600&display=swap">
+<style>
+:root{
+  --desk:#efeaf8; --dot:#b9a9de; --ink:#231b3a; --ink-soft:#5a4f74; --accent:#6b4fd8;
+  --paper:#fffdf8; --line:#dfe6f3; --margin:#f3b2b9; --sticky:#ffe45c; --sticky-edge:#f2cd2a;
+  --hl:#b9f2c6; --hl-strong:#7fe39a; --shadow:rgba(46,30,90,.18);
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --hand:"Caveat","Bradley Hand","Segoe Print","Comic Sans MS",cursive;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--desk);color:var(--ink);font-family:var(--sans);min-height:100vh;overflow-x:hidden}
+#dots{position:fixed;inset:0;z-index:0;pointer-events:none}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:28px 24px 40px;display:flex;flex-direction:column;min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.kicker{font:600 .82rem/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(2.1rem,5vw,3.9rem);line-height:1.02;margin:.35em 0 0;letter-spacing:-.02em}
+h1 em{font-style:italic;font-weight:400;position:relative;white-space:nowrap}
+h1 em svg{position:absolute;left:-2%;bottom:-.12em;width:104%;height:.4em;overflow:visible}
+h1 em path{fill:none;stroke:var(--accent);stroke-width:5;stroke-linecap:round;stroke-dasharray:400;stroke-dashoffset:400;animation:draw 1.2s .6s ease forwards}
+.byline{font-size:1rem;color:var(--ink-soft);text-align:right}
+.byline b{color:var(--ink);font-weight:600}
+
+nav[role=tablist]{display:flex;gap:6px;margin:26px 0 18px;background:rgba(255,255,255,.6);backdrop-filter:blur(6px);padding:6px;border-radius:999px;width:max-content;max-width:100%;position:relative;box-shadow:0 4px 18px var(--shadow)}
+.tab{position:relative;z-index:1;border:0;background:none;font:600 1rem var(--sans);color:var(--ink-soft);padding:10px 20px;border-radius:999px;cursor:pointer;transition:color .3s}
+.tab[aria-selected=true]{color:#fff}
+.tab .n{opacity:.6;margin-right:6px;font-variant-numeric:tabular-nums}
+.pill{position:absolute;top:6px;bottom:6px;border-radius:999px;background:var(--ink);transition:left .5s cubic-bezier(.6,-0.3,.3,1.4),width .5s cubic-bezier(.6,-0.3,.3,1.4)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+
+main{flex:1;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:36px;align-items:center}
+.stage{position:relative;perspective:1400px;aspect-ratio:4/3.1;min-height:380px}
+.stage.tall{aspect-ratio:4/3.75}
+.paper{position:absolute;inset:0;background:var(--paper);border-radius:6px;box-shadow:0 30px 60px -20px var(--shadow),0 2px 0 #e7e0d2;
+  background-image:linear-gradient(90deg,transparent 64px,var(--margin) 64px,var(--margin) 66px,transparent 66px),repeating-linear-gradient(180deg,transparent 0 37px,var(--line) 37px 38px);
+  background-position:0 0,0 54px;transform-style:preserve-3d;transition:transform .25s ease-out;overflow:hidden}
+.paper::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(600px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.55),transparent 45%);mix-blend-mode:soft-light}
+.scene{position:absolute;inset:0;padding:54px 40px 30px 90px;opacity:0;visibility:hidden;transition:opacity .45s,visibility 0s .45s}
+.scene.on{opacity:1;visibility:visible;transition:opacity .45s .15s}
+.flash{animation:turn .7s cubic-bezier(.4,0,.2,1)}
+@keyframes turn{0%{transform:rotateY(0)}45%{transform:rotateY(-12deg) rotateX(4deg) scale(.96)}100%{transform:rotateY(0)}}
+
+/* BEFORE */
+.prompt{font-family:var(--serif);font-size:clamp(1.6rem,3.4vw,2.6rem);line-height:38px;margin:0;padding-top:4px;color:var(--ink)}
+.caret{display:inline-block;width:3px;height:1em;background:var(--accent);vertical-align:-.12em;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.ghost{margin-top:38px;font-family:var(--serif);font-size:1.2rem;line-height:38px;color:#b4acc6}
+.ghost s{text-decoration-color:#e06a7a;text-decoration-thickness:2px}
+.ghost span{display:block;opacity:0;transform:translateX(-8px);transition:.5s}
+.scene.on .ghost span{opacity:1;transform:none}
+.scene.on .ghost span:nth-child(2){transition-delay:.6s}
+.scene.on .ghost span:nth-child(3){transition-delay:1.2s}
+.wad{position:absolute;width:54px;height:54px;border-radius:46% 54% 50% 48%;background:radial-gradient(circle at 35% 30%,#fff,#e9e4d8 60%,#cfc6b2);box-shadow:0 8px 14px var(--shadow);opacity:0}
+.scene.on .wad{animation:toss .8s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes toss{from{opacity:0;transform:translate(-120px,-200px) rotate(-200deg) scale(.4)}to{opacity:1;transform:none}}
+.clock{position:absolute;right:34px;top:26px;font:600 .85rem var(--sans);color:#e06a7a;letter-spacing:.06em}
+
+/* ROUGH */
+#s1{padding-top:30px}
+.sticky{float:right;width:200px;margin:0 -14px 8px 18px;padding:16px 16px 18px;background:linear-gradient(170deg,#fff27a,var(--sticky) 30%,var(--sticky-edge));
+  box-shadow:0 18px 24px -12px rgba(120,90,0,.4);transform:rotate(3deg);border-radius:2px 2px 14px 2px;font-family:var(--hand);position:relative;z-index:2}
+.sticky::before{content:"";position:absolute;top:-12px;left:50%;width:80px;height:22px;transform:translateX(-50%) rotate(-2deg);background:rgba(255,255,255,.55);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.scene.on .sticky{animation:slap .6s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes slap{0%{transform:translate(40px,-120%) rotate(-20deg) scale(1.3);opacity:0}100%{transform:rotate(3deg);opacity:1}}
+.tag{font:600 .62rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#8a6d00}
+.sticky h3{font-family:var(--hand);font-size:1.7rem;margin:2px 0 6px;line-height:1}
+.sticky ol{margin:0;padding:0;list-style:none;font-size:1.32rem;line-height:1.25}
+.sticky li{position:relative;padding-left:26px;clip-path:inset(0 100% 0 0)}
+.scene.on .sticky li{animation:write .6s steps(14) forwards}
+.scene.on .sticky li:nth-child(1){animation-delay:.5s}
+.scene.on .sticky li:nth-child(2){animation-delay:1.1s}
+.scene.on .sticky li:nth-child(3){animation-delay:1.7s}
+@keyframes write{to{clip-path:inset(0 -10% 0 0)}}
+.sticky li b{position:absolute;left:0;top:.15em;width:19px;height:19px;border:2px solid var(--ink);border-radius:50%;font:700 .7rem/15px var(--sans);text-align:center}
+.draft-h{font:600 .74rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#c0566a;margin:0;line-height:38px}
+.draft{font-family:var(--serif);font-size:clamp(.98rem,1.4vw,1.1rem);line-height:38px;margin:0;color:var(--ink)}
+.draft .w{opacity:0;transition:opacity .15s}
+.draft .w.in{opacity:1}
+.draft .pen{display:inline-block;width:2px;height:1.05em;background:#c0566a;vertical-align:-.15em;margin-left:2px;animation:blink 1s steps(1) infinite}
+.err{text-decoration:underline wavy transparent;text-decoration-thickness:1.5px;text-underline-offset:6px;transition:text-decoration-color .4s;position:relative}
+.draft.checked .err{text-decoration-color:#e06a7a}
+.err::after{content:attr(data-note);position:absolute;left:0;top:-1.55em;font:700 .95rem/1 var(--hand);color:#c0566a;white-space:nowrap;opacity:0;transform:translateY(4px) rotate(-3deg);transition:.4s}
+.draft.checked .err::after{opacity:1;transform:rotate(-3deg)}
+.draft.checked .err:nth-of-type(2)::after{transition-delay:.25s}.draft.checked .err:nth-of-type(3)::after{transition-delay:.5s}.draft.checked .err:nth-of-type(4)::after{transition-delay:.75s}
+.bold{position:absolute;right:28px;bottom:18px;font-family:var(--hand);font-size:1.7rem;color:var(--accent);transform:rotate(-6deg);opacity:0;transition:.5s cubic-bezier(.3,1.8,.5,1)}
+.draft.checked ~ .bold{opacity:1;transition-delay:1.1s}
+@keyframes pop{from{opacity:0;transform:rotate(-6deg) scale(.4)}to{opacity:1;transform:rotate(-6deg)}}
+
+/* REVISION */
+.plan-h{padding-right:140px;color:#1f7a3a!important;font:600 .78rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0;line-height:38px}
+.plan{font-family:var(--serif);font-size:clamp(.98rem,1.45vw,1.12rem);line-height:38px;margin:0}
+.passes{list-style:none;margin:0;padding:0;margin-top:38px!important;display:flex;flex-wrap:wrap;gap:6px 8px;line-height:38px;align-items:center}
+.passes li{font:600 .74rem/1 var(--sans);padding:6px 10px;border-radius:999px;background:#eef0f6;color:var(--ink-soft);opacity:0;transform:translateY(6px)}
+.scene.on .passes li{animation:passIn .4s forwards}
+.scene.on .passes .p1{animation-delay:.3s;background:var(--hl);color:#14532d}
+.scene.on .passes .p2{animation-delay:.5s;background:var(--hl);color:#14532d}
+.scene.on .passes .p3{animation-delay:.7s;background:#fff4b8;color:#7a5c00}
+.passes .p1::before,.passes .p2::before{content:"✓ "}
+@keyframes passIn{to{opacity:1;transform:none}}
+mark::after{content:attr(data-note);position:absolute;left:2px;top:-1.5em;font:700 .95rem/1 var(--hand);color:#1f7a3a;white-space:nowrap;opacity:0;transform:translateY(4px) rotate(-2deg)}
+.scene.on mark::after{animation:noteIn .4s forwards}
+.scene.on mark.m1::after{animation-delay:2.6s}.scene.on mark.m2::after{animation-delay:3.2s}.scene.on mark.m3::after{animation-delay:3.8s}
+@keyframes noteIn{to{opacity:1;transform:rotate(-2deg)}}
+.plan .w{display:inline-block;opacity:0;transform:translateY(8px);filter:blur(4px)}
+.scene.on .plan .w{animation:wordIn .45s forwards;animation-delay:calc(var(--i) * 28ms)}
+@keyframes wordIn{to{opacity:1;transform:none;filter:none}}
+mark{background:none;color:inherit;position:relative;padding:0 2px;border-radius:3px;
+  background-image:linear-gradient(100deg,transparent 0 2%,var(--hl) 2% 97%,transparent 97%);background-size:0% 78%;background-repeat:no-repeat;background-position:0 70%}
+.scene.on mark{animation:hl .7s ease forwards}
+.scene.on mark.m1{animation-delay:2.2s}.scene.on mark.m2{animation-delay:2.8s}.scene.on mark.m3{animation-delay:3.4s}
+@keyframes hl{to{background-size:100% 78%}}
+mark sup{font:700 .7rem var(--sans);color:#1f7a3a;margin-left:2px}
+.mini{position:absolute;right:22px;top:20px;width:120px;padding:10px 12px;background:var(--sticky);font:1.05rem/1.15 var(--hand);transform:rotate(5deg);box-shadow:0 8px 14px -6px rgba(120,90,0,.4);opacity:0}
+.scene.on .mini{animation:miniIn .7s .1s forwards}
+@keyframes miniIn{from{opacity:0;transform:translate(-160px,120px) rotate(-10deg) scale(2)}to{opacity:.95;transform:rotate(5deg)}}
+.stamp{position:absolute;right:30px;bottom:22px;font:700 .8rem var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#1f7a3a;border:2px solid #1f7a3a;padding:6px 10px;border-radius:4px;transform:rotate(-4deg);opacity:0}
+.scene.on .stamp{animation:stamp .4s 4.1s cubic-bezier(.3,1.8,.5,1) forwards}
+@keyframes stamp{from{opacity:0;transform:rotate(-4deg) scale(2.4)}to{opacity:1;transform:rotate(-4deg)}}
+
+/* SIDE */
+aside{position:relative;min-height:300px}
+.note{position:absolute;inset:0;opacity:0;transform:translateY(16px);transition:.5s;pointer-events:none}
+.note.on{opacity:1;transform:none;pointer-events:auto;position:relative}
+.step{font:600 .82rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.note h2{font-family:var(--serif);font-size:clamp(1.7rem,3vw,2.5rem);margin:.25em 0 .4em;line-height:1.08;letter-spacing:-.01em}
+.note p{font-size:1.14rem;line-height:1.6;color:var(--ink-soft);margin:0 0 .8em}
+.note p strong{color:var(--ink)}
+.chip{display:inline-block;background:var(--hl);color:#14532d;padding:1px 8px;border-radius:6px;font-weight:600}
+
+footer{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:26px;flex-wrap:wrap}
+.progress{flex:1;min-width:160px;height:6px;border-radius:9px;background:rgba(35,27,58,.12);overflow:hidden}
+.progress i{display:block;height:100%;width:33%;background:linear-gradient(90deg,var(--accent),#c56cf0);border-radius:9px;transition:width .6s cubic-bezier(.6,0,.2,1)}
+.hint{font-size:.9rem;color:var(--ink-soft)}
+kbd{font:600 .8rem var(--sans);background:#fff;border-radius:5px;padding:2px 7px;box-shadow:0 2px 0 #cfc5e6}
+.btn{position:relative;overflow:hidden;border:0;cursor:pointer;font:600 1.05rem var(--sans);color:#fff;background:var(--ink);padding:14px 26px;border-radius:999px;box-shadow:0 10px 24px -8px var(--shadow);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn .arr{display:inline-block;transition:transform .3s;margin-left:8px}
+.btn:hover .arr{transform:translateX(5px)}
+.btn.restart{background:var(--accent)}
+.ghostbtn{background:none;border:0;font:600 1rem var(--sans);color:var(--ink-soft);cursor:pointer;padding:12px 14px}
+.ghostbtn:disabled{opacity:.3;cursor:default}
+
+.spark{position:fixed;pointer-events:none;z-index:9;width:8px;height:8px;border-radius:50%}
+
+@media (max-width:860px){
+  main{grid-template-columns:1fr;gap:22px}
+  .stage{aspect-ratio:auto;height:440px;min-height:0}
+  .stage.tall{height:720px}
+  .sticky{float:none;margin:0 0 14px;width:auto}
+  .scene{padding:44px 18px 24px 64px}
+  .paper{background-image:linear-gradient(90deg,transparent 46px,var(--margin) 46px,var(--margin) 48px,transparent 48px),repeating-linear-gradient(180deg,transparent 0 37px,var(--line) 37px 38px)}
+  .stamp{left:64px}
+  .mini{display:none}
+  .byline{text-align:left}
+  nav[role=tablist]{width:100%;justify-content:space-between}
+  .tab{padding:10px 12px;font-size:.92rem}
+  .hint{display:none}
+}
+@media (max-width:420px){.wrap{padding:20px 16px 32px}.sticky ol{font-size:1.55rem}.sticky h3{font-size:2rem}.stage{height:470px}.stage.tall{height:800px}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
+  .sticky li{clip-path:none}
+}
+
+</style>
+</head>
+<body>
+<canvas id="dots" aria-hidden="true"></canvas>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="kicker">BTW 250 · Performance Review</div>
+      <h1>How I Learned to <em>Start<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 50 4, 120 4, 197 10"/></svg></em> Writing</h1>
+    </div>
+    <div class="byline"><b>Yuxin Xiang</b><br>Fall 2026 · UIUC</div>
+  </header>
+
+  <nav role="tablist" aria-label="Stages">
+    <span class="pill" aria-hidden="true"></span>
+    <button class="tab" role="tab" id="t0" aria-controls="s0"><span class="n">01</span>Before</button>
+    <button class="tab" role="tab" id="t1" aria-controls="s1"><span class="n">02</span>Rough Draft</button>
+    <button class="tab" role="tab" id="t2" aria-controls="s2"><span class="n">03</span>Revision</button>
+  </nav>
+
+  <main>
+    <div class="stage" id="stage">
+      <div class="paper" id="paper">
+        <!-- BEFORE -->
+        <section class="scene" id="s0" role="tabpanel" aria-labelledby="t0">
+          <span class="clock" aria-hidden="true">11:47 PM · due tomorrow</span>
+          <p class="prompt"><span id="typed"></span><span class="caret" aria-hidden="true"></span></p>
+          <div class="ghost" aria-hidden="true">
+            <span><s>In today's society, writing is…</s></span>
+            <span><s>Throughout history, many people…</s></span>
+            <span><s>The purpose of this essay is…</s></span>
+          </div>
+          <span class="wad" style="right:60px;bottom:70px;animation-delay:.3s" aria-hidden="true"></span>
+          <span class="wad" style="right:130px;bottom:40px;width:42px;height:42px;animation-delay:.7s" aria-hidden="true"></span>
+          <span class="wad" style="right:40px;bottom:150px;width:36px;height:36px;animation-delay:1.1s" aria-hidden="true"></span>
+        </section>
+
+        <!-- ROUGH -->
+        <section class="scene" id="s1" role="tabpanel" aria-labelledby="t1">
+          <div class="sticky">
+            <div class="tag">Example rough notes</div>
+            <h3>Intro CS video</h3>
+            <ol>
+              <li><b>1</b>Start with an example</li>
+              <li><b>2</b>Ask a beginner to watch</li>
+              <li><b>3</b>Fix confusing parts</li>
+            </ol>
+          </div>
+          <p class="draft-h">Draft 1 · Linked list script</p>
+          <p class="draft" id="draft">So today we talk about linked list. A linked list is basically a bunch of nodes, and <span class="err" data-note="grammar">each node it have a data</span> and a pointer that point to the next one, <span class="err" data-note="explain?">kind of like a train??</span> Unlike array, you don't need to know the size before, you just keep adding stuff on the end. But finding something is slow because you go one by one from the head, <span class="err" data-note="what's a head?">which is the first one.</span> <span class="err" data-note="so what?">Anyway it is very useful.</span></p>
+          <span class="bold" aria-hidden="true">chaotic but bold!</span>
+        </section>
+
+        <!-- REVISION -->
+        <section class="scene" id="s2" role="tabpanel" aria-labelledby="t2">
+          <div class="mini" aria-hidden="true">example ·<br>beginner ·<br>fix it</div>
+          <p class="plan-h">Draft 2 · Linked list script</p>
+          <p class="plan" id="plan"><mark class="m1" data-note="example first">Imagine a train.</mark> Each car carries cargo and is hooked to the next car. A linked list works the same way: each node stores a piece of data and a pointer to the next node. <mark class="m2" data-note="defined for beginners">The first node is called the head.</mark> To find something, you start at the head and check each node in order. <mark class="m3" data-note="clear takeaway">That's why adding is fast, but searching is slow.</mark></p>
+          <ol class="passes" aria-label="Revision steps">
+            <li class="p1">Ideas first</li>
+            <li class="p2">Then sentences</li>
+            <li class="p3">Next: beginner test</li>
+          </ol>
+          <span class="stamp" aria-hidden="true">✓ Ready for a beginner test</span>
+        </section>
+      </div>
+    </div>
+
+    <aside aria-live="polite">
+      <div class="note" data-i="0">
+        <div class="step">Stage 1 · Before</div>
+        <h2>Stuck on the first sentence.</h2>
+        <p>I used to spend so much time trying to make my opening sound right that I sometimes <strong>put off the whole assignment</strong>.</p>
+        <p>In BTW 250, the idea of a <span class="chip">“chaotic but bold”</span> first draft helped me get started sooner.</p>
+      </div>
+      <div class="note" data-i="1">
+        <div class="step">Stage 2 · Rough Draft</div>
+        <h2>Write it all the way through.</h2>
+        <p>Here’s what that might look like for a short computer science lesson I plan to record over winter break.</p>
+        <p>From three messy notes, I draft the whole linked list script <strong>without stopping to fix it</strong>. The grammar is off and some parts are vague, but the ideas are on the page.</p><p>Now I can <strong>see what the lesson needs</strong>, and that's what revision is for.</p>
+      </div>
+      <div class="note" data-i="2">
+        <div class="step">Stage 3 · Revision</div>
+        <h2>Fix the ideas, then the sentences.</h2>
+        <p>I turn the same three notes into a plan: open with <span class="chip">an example</span>, <span class="chip">define terms</span> for beginners, and end with <span class="chip">a clear point</span>.</p>
+        <p>Before I post the first video, I’ll ask someone new to CS what confused them and <strong>revise again</strong>.</p>
+        <p>This semester, I got better at <strong>starting sooner</strong> and using revision to think about <strong>what my audience needs</strong>.</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    <button class="ghostbtn" id="prev" aria-label="Previous stage">← Back</button>
+    <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+    <span class="hint">Use <kbd>←</kbd> <kbd>→</kbd> to navigate</span>
+    <button class="btn" id="next">Next<span class="arr" aria-hidden="true">→</span></button>
+  </footer>
+</div>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tabs = [...document.querySelectorAll('.tab')];
+  const scenes = [...document.querySelectorAll('.scene')];
+  const notes = [...document.querySelectorAll('.note')];
+  const pill = document.querySelector('.pill');
+  const paper = document.getElementById('paper');
+  const next = document.getElementById('next'), prev = document.getElementById('prev');
+  const bar = document.getElementById('bar');
+  let cur = -1, typeTimer;
+
+  // split revision paragraph into words for staggered reveal
+  const plan = document.getElementById('plan'); let wi = 0;
+  const wrapWords = (node, cls = 'w') => {
+    [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(t => {
+          if (!t) return;
+          if (/^\s+$/.test(t)) { frag.append(t); return; }
+          const s = document.createElement('span'); s.className = 'w'; s.style.setProperty('--i', wi++); s.textContent = t; frag.append(s);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeName !== 'SUP') wrapWords(n, cls);
+    });
+  };
+  wrapWords(plan);
+  const draft = document.getElementById('draft'); wrapWords(draft);
+  const dWords = [...draft.querySelectorAll('.w')];
+  const pen = document.createElement('span'); pen.className = 'pen'; pen.setAttribute('aria-hidden', 'true');
+  let draftTimers = [];
+  function writeDraft() {
+    draftTimers.forEach(clearTimeout); draftTimers = [];
+    draft.classList.remove('checked'); pen.remove();
+    if (reduce) { dWords.forEach(w => w.classList.add('in')); draft.classList.add('checked'); return; }
+    dWords.forEach(w => w.classList.remove('in'));
+    const start = 2300, step = 62;
+    dWords.forEach((w, i) => draftTimers.push(setTimeout(() => { w.classList.add('in'); w.after(pen); }, start + i * step)));
+    draftTimers.push(setTimeout(() => { pen.remove(); draft.classList.add('checked'); }, start + dWords.length * step + 500));
+  }
+
+  // anxious typewriter: types, hesitates, deletes, retypes
+  const typed = document.getElementById('typed');
+  function typeLoop() {
+    clearTimeout(typeTimer);
+    const seq = ['Once upon a', 'In conclusion', 'Where do I start?'];
+    if (reduce) { typed.textContent = seq[2]; return; }
+    let k = 0, i = 0, del = false; typed.textContent = '';
+    (function tick() {
+      const w = seq[k];
+      if (!del) { typed.textContent = w.slice(0, ++i); if (i === w.length) { if (k === seq.length - 1) return; del = true; return typeTimer = setTimeout(tick, 700); } }
+      else { typed.textContent = w.slice(0, --i); if (i === 0) { del = false; k++; } }
+      typeTimer = setTimeout(tick, del ? 35 : 70 + Math.random() * 90);
+    })();
+  }
+
+  function go(n) {
+    n = Math.max(0, Math.min(2, n));
+    if (n === cur) return;
+    const first = cur === -1; cur = n;
+    tabs.forEach((t, i) => { t.setAttribute('aria-selected', i === n); t.tabIndex = i === n ? 0 : -1; });
+    scenes.forEach((s, i) => { s.classList.remove('on'); if (i === n) { void s.offsetWidth; s.classList.add('on'); } });
+    notes.forEach((d, i) => d.classList.toggle('on', i === n));
+    pill.style.left = tabs[n].offsetLeft + 'px'; pill.style.width = tabs[n].offsetWidth + 'px';
+    bar.style.width = ((n + 1) / 3 * 100) + '%';
+    prev.disabled = n === 0;
+    const last = n === 2;
+    next.classList.toggle('restart', last);
+    next.innerHTML = last ? 'Restart<span class="arr" aria-hidden="true">↺</span>' : 'Next<span class="arr" aria-hidden="true">→</span>';
+    if (!first && !reduce) { paper.classList.remove('flash'); void paper.offsetWidth; paper.classList.add('flash'); }
+    if (n === 0) typeLoop(); else clearTimeout(typeTimer);
+    if (n === 1) writeDraft();
+    document.getElementById('stage').classList.toggle('tall', n >= 1);
+    if (last && !first) setTimeout(() => burst(), reduce ? 0 : 3500);
+  }
+  tabs.forEach((t, i) => t.addEventListener('click', () => go(i)));
+  next.addEventListener('click', () => go(cur === 2 ? 0 : cur + 1));
+  prev.addEventListener('click', () => go(cur - 1));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(cur === 2 ? 0 : cur + 1); if (document.activeElement.classList.contains('tab')) tabs[cur].focus(); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); if (document.activeElement.classList.contains('tab')) tabs[cur].focus(); }
+  });
+  addEventListener('resize', () => { pill.style.left = tabs[cur].offsetLeft + 'px'; pill.style.width = tabs[cur].offsetWidth + 'px'; });
+  go(0);
+
+  // paper tilt + sheen
+  const stage = document.getElementById('stage');
+  if (!reduce && matchMedia('(hover:hover)').matches) {
+    stage.addEventListener('pointermove', e => {
+      const r = stage.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      paper.style.transform = `rotateY(${(x - .5) * 7}deg) rotateX(${(.5 - y) * 6}deg)`;
+      paper.style.setProperty('--mx', x * 100 + '%'); paper.style.setProperty('--my', y * 100 + '%');
+    });
+    stage.addEventListener('pointerleave', () => paper.style.transform = '');
+  }
+
+  // ink-splash burst when the plan is complete
+  function burst() {
+    if (reduce || cur !== 2) return;
+    const r = document.querySelector('#s2 .stamp').getBoundingClientRect();
+    const cols = ['#6b4fd8', '#7fe39a', '#ffe45c', '#c56cf0', '#231b3a'];
+    for (let i = 0; i < 36; i++) {
+      const s = document.createElement('span'); s.className = 'spark';
+      s.style.background = cols[i % cols.length];
+      s.style.left = r.left + r.width / 2 + 'px'; s.style.top = r.top + r.height / 2 + 'px';
+      document.body.append(s);
+      const a = Math.random() * Math.PI * 2, d = 60 + Math.random() * 160;
+      s.animate([{ transform: 'translate(0,0) scale(1)', opacity: 1 },
+                 { transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d + 60}px) scale(0)`, opacity: 0 }],
+                { duration: 900 + Math.random() * 600, easing: 'cubic-bezier(.2,.8,.3,1)' }).onfinish = () => s.remove();
+    }
+  }
+
+  // interactive dot-grid desk
+  const cv = document.getElementById('dots'), ctx = cv.getContext('2d');
+  let W, H, dpr, mx = -999, my = -999, tx = -999, ty = -999;
+  const G = 26;
+  function size() { dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px'; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  size(); addEventListener('resize', size);
+  addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; if (mx < -900) { mx = tx; my = ty; } });
+  addEventListener('pointerleave', () => { tx = ty = -999; });
+  function frame(t) {
+    mx += (tx - mx) * .12; my += (ty - my) * .12;
+    ctx.clearRect(0, 0, W, H);
+    for (let y = G / 2; y < H; y += G) for (let x = G / 2; x < W; x += G) {
+      let dx = x - mx, dy = y - my, d = Math.hypot(dx, dy), px = x, py = y, rad = 1.3, a = .55;
+      if (tx > -900 && d < 170) {
+        const f = 1 - d / 170, push = f * f * 22;
+        px += dx / (d || 1) * push; py += dy / (d || 1) * push; rad += f * 2.4; a += f * .45;
+        ctx.fillStyle = `rgba(107,79,216,${a})`;
+      } else {
+        const w = reduce ? 0 : Math.sin(x * .013 + y * .011 + t * .0009) * .18;
+        ctx.fillStyle = `rgba(150,130,205,${a + w})`;
+      }
+      ctx.beginPath(); ctx.arc(px, py, rad, 0, 6.283); ctx.fill();
+    }
+    if (!reduce) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
